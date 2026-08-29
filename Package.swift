@@ -11,7 +11,6 @@ let package = Package(
         .library(name: "MoodPresets", targets: ["MoodPresets"]),
         .library(name: "Composition", targets: ["Composition"]),
         .library(name: "AudioEngine", targets: ["AudioEngine"]),
-        .library(name: "AIComposition", targets: ["AIComposition"]),
     ],
     dependencies: [
         .package(url: "https://github.com/AudioKit/AudioKit.git", from: "5.6.5"),
@@ -36,10 +35,6 @@ let package = Package(
                 .product(name: "AudioKitEX", package: "AudioKitEX"),
                 .product(name: "SoundpipeAudioKit", package: "SoundpipeAudioKit"),
             ]
-        ),
-        .target(
-            name: "AIComposition",
-            dependencies: ["MusicTheory", "MoodPresets", "Composition", "AudioEngine"]
         ),
         .testTarget(name: "MusicTheoryTests", dependencies: ["MusicTheory"]),
         .testTarget(name: "MoodPresetsTests", dependencies: ["MoodPresets"]),

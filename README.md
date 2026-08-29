@@ -10,7 +10,6 @@ A Swift Package that provides the audio composition engine powering [MoodCraft](
 | `MoodPresets` | `MoodPreset` and `ToneSpec` data structures, plus 5 built-in mood presets. |
 | `Composition` | Step-based composition engine and bar scheduler. |
 | `AudioEngine` | 4-layer AudioKit synthesizer — drone, arpeggio, melody, and percussion voices. |
-| `AIComposition` | Foundation Models integration that generates composition parameters from a text prompt and evolves them over time. Requires iOS 26+. |
 
 ## Requirements
 
@@ -36,7 +35,6 @@ Then add the targets you need:
     dependencies: [
         .product(name: "AudioEngine", package: "MoodCraftCore"),
         .product(name: "Composition", package: "MoodCraftCore"),
-        .product(name: "AIComposition", package: "MoodCraftCore"),
     ]
 ),
 ```
@@ -53,18 +51,6 @@ import MoodPresets
 let engine = CompositionEngine()
 try engine.start()
 engine.setPreset(.calm)
-```
-
-### Generate music from a text prompt (iOS 26+)
-
-```swift
-import AIComposition
-
-let session = AICompositionSession(engine: engine)
-try await session.start(prompt: "Rainy evening, introspective and slow")
-// Music plays and evolves automatically every 16 bars.
-
-session.stop()
 ```
 
 ### Build a custom preset
@@ -99,7 +85,6 @@ MusicTheory
     └── MoodPresets
             └── Composition
                     └── AudioEngine
-                            └── AIComposition (FoundationModels)
 ```
 
 Each module only depends on the ones above it. You can adopt just `MusicTheory` and `MoodPresets` without pulling in AudioKit if you bring your own audio backend.
@@ -109,7 +94,6 @@ Each module only depends on the ones above it. You can adopt just `MusicTheory` 
 - [AudioKit](https://github.com/AudioKit/AudioKit) 5.6+
 - [AudioKitEX](https://github.com/AudioKit/AudioKitEX) 5.6+
 - [SoundpipeAudioKit](https://github.com/AudioKit/SoundpipeAudioKit) 5.6+
-- Apple [Foundation Models](https://developer.apple.com/documentation/foundationmodels) (system framework, iOS 26+) — required only by `AIComposition`
 
 ## License
 
